@@ -16,26 +16,42 @@ export default function Home() {
 
   if (status === "loading") return <div>Loading...</div>;
 
-  function signOut(arg0: { callbackUrl: string; }): void {
+  function signOut(arg0: { callbackUrl: string }): void {
     nextAuthSignOut(arg0);
   }
   return (
-    <div>
-      <h1>Home Page</h1>
+    <div className="bg-white flex flex-col items-center justify-center min-h-screen py-2">
+      <h1 className="text-black text-2xl font-bold ">Home Page</h1>
       {session ? (
-        <>
-          <p>
+        <div className="flex flex-col items-center">
+          <p className="text-gray-500 mb-4">
             Welcome, {session.user?.name || session.user?.email}!
           </p>
-          <button onClick={() => signOut({ callbackUrl: "/" })}>Sign Out</button>
-        </>
-      ) : (
-        <div>
-          <p>You are not signed in.</p>
-        <a href="/signUp">Sign Up</a>
-
+          <button
+            onClick={() => signOut({ callbackUrl: "/" })}
+            className="bg-black text-white px-6 py-2 rounded hover:bg-[#2f2f2f] transition"
+          >
+            Sign Out
+          </button>
         </div>
-        
+      ) : (
+        <div className="flex flex-col items-center">
+          <p className="text-gray-500 mb-4">You are not signed in.</p>
+          <div className="space-x-4">
+            <a
+              href="/signUp"
+              className="bg-black text-white px-6 py-2 rounded hover:bg-[#2f2f2f] transition"
+            >
+              Sign Up
+            </a>
+            <a
+              href="/signIn"
+              className="bg-black text-white px-6 py-2 rounded hover:bg-[#2f2f2f] transition"
+            >
+              Sign In
+            </a>
+          </div>
+        </div>
       )}
     </div>
   );
